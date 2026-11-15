@@ -1,12 +1,14 @@
 #include "ui.h"
 #include "movegen.h"
 #include "game.h"
+#include "computer.h"
 
 #include <SFML/Graphics.hpp>
 
 #include <string>
 #include <optional>
 #include <iostream>
+#include <chrono>
 
 namespace{
 
@@ -84,6 +86,8 @@ void drawStatus(sf::RenderWindow& window, const sf::Font& font, const std::strin
 void runChess(Board board) {
     const Board start = board;
     Game game(start);
+    ComputerPlayer computer(3);
+    bool vsComputer = true;  //computer plays black pieces
 
     sf::RenderWindow window(sf::VideoMode({BOARD_PX, BOARD_PX + STATUS_H}), "CHESS");
     window.setFramerateLimit(60);
@@ -93,6 +97,16 @@ void runChess(Board board) {
         std::cerr << "Could not load font\n";
         return;
     }
+
+    auto updateTitle = [&](){
+        std::string t ="CHESS - ";
+        if(vsComputer) t += "vs computer, level " + std::to_string(computer.depth()-1) + " (M: two players, 1-3: level, R: restart)";
+
+        else
+            t += "two players (M: vs computer, R: restart)";
+        window.setTitle(t);
+    };
+    updateTitle();
 
     std::optional<int> selected;
 
@@ -104,10 +118,20 @@ void runChess(Board board) {
                 if (key->code == sf::Keyboard::Key::R) {
                     game = Game(start);  // restart
                     selected.reset();
+                }else if(key->code == sf::Keyboard::Key::M){
+                    vsComputer = !vsComputer;
+                }else if(key->code == sf::Keyboard::Key::Num1){
+                    computer.setDepth(2);
+                }else if(key->code == sf::Keyboard::Key::Num2){
+                    computer.setDepth(3);
+                }else if(key->code == sf::Keyboard::Key::Num3){
+                    computer.setDepth(4);
                 }
+                updateTitle();
             } else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>()) {
                 if (click->button != sf::Mouse::Button::Left) continue;
                 if (game.status() != GameStatus::InProgress) continue;
+                if(vsComputer && game.turn() == Color::Black) continue; // computer's turn
                 const int col = click->position.x / SQUARE;
                 const int row = click->position.y / SQUARE;
                 if (row < 0 || row > 7 || col < 0 || col > 7) continue;
@@ -122,6 +146,8 @@ void runChess(Board board) {
                 }
             }
         }
+
+        const bool think = vsComputer && game.status() == GameStatus::InProgress && game.turn() == Color::Black;
 
         window.clear();
         drawBoard(window, game.board(), font);
@@ -141,7 +167,17 @@ void runChess(Board board) {
             for (const Move& m : game.legalMoves())
                 if (m.from == *selected) dot(window, m.to);
         }
-        drawStatus(window, font, game.statusMessage());
+        drawStatus(window, font,think ? "Computer is thinking..." : game.statusMessage());
         window.display();
+
+        if(think){
+            const auto t0 = std::chrono::steady_clock::now();
+            const Move m = computer.chooseMove(game.board());
+            const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-t0).count();
+            game.tryMove(m.from,m.to,m.promotion == PieceType::None ? PieceType::Queen : m.promotion);
+            selected.reset();
+            std::cerr<<"Computer played "<<moveName(m) <<" (depth "<<computer.depth()<<", "<<ms<<" ms)\n";
+
+        }
     }
 }
