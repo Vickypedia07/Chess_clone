@@ -13,7 +13,7 @@
 namespace{
 
 const int CELL = 24;
-const int STEPS_PER_FRAME = 3;
+const int STEPS_PER_FRAME = 1;
 
 enum class Phase {Idle , Exploring , DrawingPath};
 
