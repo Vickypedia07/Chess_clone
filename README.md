@@ -1,5 +1,5 @@
 # maze_pathFinder
-Minor project of the DSA internship at TechnGlobal Pvt. Ltd for the shortest route from start to end of a maze using BFS and DFS.
+Minor project of the DSA internship at TechnGlobal Pvt. Ltd for the shortest route from start to end of a maze using BFS and DFS.(Check "docs" for demo video and screenshots )
 
 OVERVIEW
 The maze is a NxM grid(N and M both are odd +ve integers). Each cell in the grid has a 
@@ -11,34 +11,34 @@ FEATURES
 2) Random Maze Creation from text input
 3) Pathfinding - Using BFS as well as DFS to find shortest route 
 4) SFML based animated output rendering of the maze
-5) Example ->  #########
-               #S....###
-               #.###.###
-               #...#..##
-               ###.##.##
-               ###....G#
+5) Example -> <br>#########<br>
+               #S . . . . ###<br>
+               # . ### . ###<br>
+               # . . . # . . ##<br>
+               ### . ## . ##<br>
+               ### . . . . G#<br>
                #########
 
-maze_pathFinder/
-├── docs/
-|   ├── screenshots
-|   ├── PPT
-|   └── DEMO VIDEO
-├── src/
-│   ├── grid.cpp
-│   ├── grid.h
-│   ├── main.cpp
-│   ├── maze.cpp
-|   ├── maze.h
-│   ├── pathfinder.cpp
-|   ├── pathfinder.h
-│   ├── renderer.cpp
-|   └── renderer.h
-├── tests/
-|   └── test_pathfinder.cpp
-├── .gitignore
-├── CMakeLists.txt
-└── README.md
+maze_pathFinder/<br>
+├── docs/<br>
+&nbsp;|&nbsp;&nbsp;    ├── screenshots<br>
+&nbsp;|&nbsp;&nbsp;    ├── PPT<br>
+&nbsp;|&nbsp;&nbsp;    └── DEMO VIDEO<br>
+├── src/<br>
+&nbsp;│&nbsp;&nbsp;    ├── grid.cpp<br>
+&nbsp;│&nbsp;&nbsp;    ├── grid.h<br>
+&nbsp;│&nbsp;&nbsp;    ├── main.cpp<br>
+&nbsp;│&nbsp;&nbsp;    ├── maze.cpp<br>
+&nbsp;|&nbsp;&nbsp;    ├── maze.h<br>
+&nbsp;│&nbsp;&nbsp;    ├── pathfinder.cpp<br>
+&nbsp;|&nbsp;&nbsp;    ├── pathfinder.h<br>
+&nbsp;│&nbsp;&nbsp;    ├── renderer.cpp<br>
+&nbsp;|&nbsp;&nbsp;    └── renderer.h<br>
+├── tests/<br>
+&nbsp;|&nbsp;&nbsp;    └── test_pathfinder.cpp<br>
+&nbsp;├── .gitignore<br>
+&nbsp;├── CMakeLists.txt<br>
+&nbsp;└── README.md<br>
 
 TECHNOLOGY USED
 1) Language :- C++
@@ -54,11 +54,11 @@ From the project root : cmake -S . -B build -G Ninja
 
 Test : ctest --test-dir build --output-on-failure
 
-Key   Action
-B     Starts BFS for current maze
-D     Starts DFS for current maze
-N     Generates new maze
-ESC   Closes the window(QUIT)
+Key===>Action<br>
+B===>Starts BFS for current maze<br>
+D===>Starts DFS for current maze<br>
+N===>Generates new maze<br>
+ESC===>Closes the window(QUIT)<br>
 
 
 WORKING
@@ -75,33 +75,39 @@ neighbours.The grid is stored in a flat vector, where a cell at (row, col) has i
 
 
 COMPLEXITY
+
 R = rows ; C = columns ; V=RxC
-Part            | Time             Space
-________________|________________________
-BFS             | O(V)             O(V)
-DFS             | O(V)             O(V)
-Maze generation | O(V)             O(V)worst case
-addLoops        | O(V)             O(1) extra
+
+Part------------| Time-------------Space<br>
+BFS-------------| O(V)-------------O(V)<br>
+DFS-------------| O(V)-------------O(V)<br>
+Maze generation-| O(V)-------------O(V)worst case<br>
+addLoops--------| O(V)-------------O(1) extra<br>
 
 
-                | BFS                       | DFS
-Data Structure  | Queue                     | Stack
-Explore         | In rings around the start | One corridor at a time
-Path found      | Always shortest path      | The first valid path(not necessarily shortest)
+                | BFS                   | DFS
+
+Data Structure  &emsp;| Queue  &emsp;&emsp;&emsp;| Stack<br>
+Explore       &emsp;  | In rings around the start &emsp; | One corridor at a time<br>
+Path found    &emsp; | Always shortest path     &emsp; | The first valid path(not necessarily shortest)<br>
+
 
 
 TERMINAL OUTPUT
-BFS | seed 42 | explored: 343 | path length: 73 | blue: 270 | yellow: 73
-BFS | seed 45 | explored: 394 | path length: 97 | blue: 297 | yellow: 97
-DFS | seed 45 | explored: 416 | path length: 105 | blue: 311 | yellow: 105
-BFS | seed 49 | explored: 403 | path length: 157 | blue: 246 | yellow: 157
-DFS | seed 49 | explored: 331 | path length: 225 | blue: 106 | yellow: 225
+
+BFS | seed 42 | explored: 343 | path length: 73 | blue: 270 | yellow: 73<br>
+BFS | seed 45 | explored: 394 | path length: 97 | blue: 297 | yellow: 97<br>
+DFS | seed 45 | explored: 416 | path length: 105 | blue: 311 | yellow: 105<br>
+BFS | seed 49 | explored: 403 | path length: 157 | blue: 246 | yellow: 157<br>
+DFS | seed 49 | explored: 331 | path length: 225 | blue: 106 | yellow: 225<br>
 
 
 LIMITATIONS AND FUTURE WORK
-1) All cells costs the same as there is no weighted search, might add A* or Dijkstra
+
+1) All cells costs the same as there is no weighted search, might add A* or Dijkstra<br>
 2) The user can not control the size of the grid as it is declared and initialized in the main.cpp file
 
 AUTHOR
+
 Vipin Kumar - DSA Internship at TechnGlobal Pvt. Ltd.
 
